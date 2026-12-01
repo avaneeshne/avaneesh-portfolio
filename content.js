@@ -24,8 +24,8 @@ window.CONTENT = {
 
   // EDUCATION: copy a whole { ... }, block for each school.
   education: [
-    { university: "Indian Institute of Technology Tirupati", degree: "ADD: Degree ", years: "2026" },
-    { school: "Delhi Public School, Nadergul", years: "2017 - 2023" }
+    { school: "ADD: School or university", degree: "ADD: Degree or course", years: "20XX - 20XX", note: "ADD: anything you want to mention" },
+    { school: "ADD: Earlier school", degree: "ADD: Course", years: "20XX - 20XX", note: "" }
   ],
 
   // SKILLS: short words, each in quotes.
