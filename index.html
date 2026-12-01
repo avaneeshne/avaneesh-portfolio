@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaneesh's Cozy Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<nav id="nav"><span id="clock"></span><div id="links"></div></nav>
+<main>
+  <section class="page" id="home">
+    <div class="panel hero">
+      <h1 id="name"></h1>
+      <p id="greeting"></p>
+      <p id="tagline" class="soft"></p>
+      <a class="btn" href="#about">Come inside</a>
+    </div>
+  </section>
+  <section class="page" id="about"></section>
+  <section class="page" id="projects"></section>
+  <div id="extras"></div>
+  <section class="page" id="settings">
+    <div class="panel">
+      <h2>Settings</h2>
+      <div id="cityBox"></div>
+      <h3>Weather</h3><div id="wx" class="row"></div>
+      <h3>Time zone</h3><select id="tz"></select>
+      <h3>Time of day</h3>
+      <label><input type="checkbox" id="real"> Use the real time</label>
+      <input type="range" id="hr" min="0" max="24" step="0.25">
+      <h3>Sound</h3><label><input type="checkbox" id="snd"> Soft sound</label>
+      <h3>Font</h3>
+      <select id="font"><option value="readable">Easy to read</option><option value="pixel">Pixel</option><option value="serif">Storybook</option></select>
+      <p><button class="btn" id="replay">Replay the guide</button></p>
+    </div>
+  </section>
+</main>
+<div id="guide" class="overlay"><div class="panel" id="gcard"></div></div>
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
