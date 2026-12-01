@@ -10,36 +10,77 @@
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<nav id="nav"><span id="clock"></span><div id="links"></div></nav>
-<main>
+<div id="fade" aria-hidden="true"></div>
+
+<!-- Top Navigation + Corner Settings Trigger -->
+<header id="topbar">
+  <div id="clock" title="Local time & weather"></div>
+  <nav id="links" aria-label="Rooms"></nav>
+  <button id="gearBtn" class="icon-btn" aria-label="Open Settings" title="Settings">⚙ Settings</button>
+</header>
+
+<!-- Interactive Scene Hotspots (labels & hover targets synced to canvas objects) -->
+<div id="hotspots" aria-label="Interactive room objects"></div>
+
+<!-- Main Room Content -->
+<main id="stage">
   <section class="page" id="home">
     <div class="panel hero">
-      <h1 id="name"></h1>
-      <p id="greeting"></p>
-      <p id="tagline" class="soft"></p>
-      <a class="btn" href="#about">Come inside</a>
+      <h1 id="name" data-type></h1>
+      <p id="greeting" data-type></p>
+      <p id="tagline" class="soft" data-type></p>
+      <div class="hero-actions">
+        <button class="btn" id="enterBtn">Enter the Cottage →</button>
+      </div>
     </div>
   </section>
+
   <section class="page" id="about"></section>
   <section class="page" id="projects"></section>
   <div id="extras"></div>
-  <section class="page" id="settings">
-    <div class="panel">
-      <h2>Settings</h2>
-      <div id="cityBox"></div>
-      <h3>Weather</h3><div id="wx" class="row"></div>
-      <h3>Time zone</h3><select id="tz"></select>
-      <h3>Time of day</h3>
-      <label><input type="checkbox" id="real"> Use the real time</label>
-      <input type="range" id="hr" min="0" max="24" step="0.25">
-      <h3>Sound</h3><label><input type="checkbox" id="snd"> Soft sound</label>
-      <h3>Font</h3>
-      <select id="font"><option value="readable">Easy to read</option><option value="pixel">Pixel</option><option value="serif">Storybook</option></select>
-      <p><button class="btn" id="replay">Replay the guide</button></p>
-    </div>
-  </section>
 </main>
-<div id="guide" class="overlay"><div class="panel" id="gcard"></div></div>
+
+<!-- Corner Settings Drawer -->
+<aside id="settingsDrawer" class="drawer" aria-hidden="true">
+  <div class="panel drawer-panel">
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button id="closeSettings" class="small-btn" aria-label="Close Settings">✕</button>
+    </div>
+
+    <div id="cityBox"></div>
+
+    <h3>Weather</h3>
+    <div id="wx" class="row"></div>
+
+    <h3>Time zone</h3>
+    <select id="tz"></select>
+
+    <h3>Time of day</h3>
+    <label class="chk"><input type="checkbox" id="real"> Sync real local time</label>
+    <input type="range" id="hr" min="0" max="24" step="0.25">
+
+    <h3>Lo-fi Audio</h3>
+    <label class="chk"><input type="checkbox" id="snd"> Weather lo-fi music</label>
+
+    <h3>Font</h3>
+    <select id="font">
+      <option value="readable">Easy to read</option>
+      <option value="pixel">Pixel</option>
+      <option value="serif">Storybook</option>
+    </select>
+
+    <p style="margin-top:16px">
+      <button class="btn" id="replay">Replay Guided Tour</button>
+    </p>
+  </div>
+</aside>
+
+<!-- First-Visit & Interactive Guided Tour Overlay -->
+<div id="guide" class="overlay">
+  <div class="panel" id="gcard"></div>
+</div>
+
 <script src="content.js"></script>
 <script src="script.js"></script>
 </body>
