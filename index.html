@@ -12,40 +12,53 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="fade" aria-hidden="true"></div>
 
-<!-- Top Navigation + Corner Settings Trigger -->
+<!-- Top Bar + Corner Settings Trigger -->
 <header id="topbar">
-  <div id="clock" title="Local time & weather"></div>
-  <nav id="links" aria-label="Rooms"></nav>
+  <div id="clock" title="Local time & live weather"></div>
+  <nav id="links" aria-label="Views">
+    <a href="#outside" data-view="outside">Outside</a>
+    <a href="#living" data-view="living">Common Room</a>
+    <a href="#bookshelf" data-view="bookshelf">Bookshelf</a>
+    <a href="#desk" data-view="desk">Messy Desk</a>
+  </nav>
   <button id="gearBtn" class="icon-btn" aria-label="Open Settings" title="Settings">⚙ Settings</button>
 </header>
 
-<!-- Interactive Scene Hotspots (labels & hover targets synced to canvas objects) -->
-<div id="hotspots" aria-label="Interactive room objects"></div>
+<!-- Side Wing Arrows (Kitchen on Left, Bedroom on Right when inside) -->
+<button id="wingLeft" class="wing-btn left" hidden>← Kitchen</button>
+<button id="wingRight" class="wing-btn right" hidden>Bedroom →</button>
 
-<!-- Main Room Content -->
+<!-- Interactive Hotspots synced to canvas objects (Door, Bookshelf, Messy Desk, Cat) -->
+<div id="hotspots" aria-label="Interactive cottage objects"></div>
+
+<!-- Unobstructed Side HUD / Overlay Card -->
 <main id="stage">
-  <section class="page" id="home">
-    <div class="panel hero">
-      <h1 id="name" data-type></h1>
-      <p id="greeting" data-type></p>
-      <p id="tagline" class="soft" data-type></p>
-      <div class="hero-actions">
-        <button class="btn" id="enterBtn">Enter the Cottage →</button>
-      </div>
+  <!-- Outside Hero -->
+  <section class="hud-card center-hero" id="view-outside">
+    <h1 id="name" data-type></h1>
+    <p id="greeting" data-type></p>
+    <p id="tagline" class="soft" data-type></p>
+    <div class="row center">
+      <button class="btn" id="enterBtn">Enter Cottage →</button>
     </div>
   </section>
 
-  <section class="page" id="about"></section>
-  <section class="page" id="projects"></section>
-  <div id="extras"></div>
+  <!-- Collapsible Side Info Panel for Interior Views -->
+  <section class="hud-card side-dock" id="view-interior" hidden>
+    <div class="hud-head">
+      <span id="hudTitle" class="hud-tag">Common Room</span>
+      <button id="toggleHud" class="mini-btn" title="Collapse or expand text">Hide</button>
+    </div>
+    <div id="hudBody"></div>
+  </section>
 </main>
 
 <!-- Corner Settings Drawer -->
 <aside id="settingsDrawer" class="drawer" aria-hidden="true">
-  <div class="panel drawer-panel">
+  <div class="drawer-panel">
     <div class="drawer-head">
       <h2>Settings</h2>
-      <button id="closeSettings" class="small-btn" aria-label="Close Settings">✕</button>
+      <button id="closeSettings" class="mini-btn" aria-label="Close Settings">✕</button>
     </div>
 
     <div id="cityBox"></div>
@@ -70,15 +83,15 @@
       <option value="serif">Storybook</option>
     </select>
 
-    <p style="margin-top:16px">
+    <p style="margin-top:14px">
       <button class="btn" id="replay">Replay Guided Tour</button>
     </p>
   </div>
 </aside>
 
-<!-- First-Visit & Interactive Guided Tour Overlay -->
+<!-- First-Visit Guided Tour Overlay -->
 <div id="guide" class="overlay">
-  <div class="panel" id="gcard"></div>
+  <div class="drawer-panel" id="gcard"></div>
 </div>
 
 <script src="content.js"></script>
