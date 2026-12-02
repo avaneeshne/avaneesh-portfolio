@@ -12,28 +12,28 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="fade" aria-hidden="true"></div>
 
-<!-- Top Bar + Corner Settings Trigger -->
+<!-- Top Navigation Bar -->
 <header id="topbar">
   <div id="clock" title="Local time & live weather"></div>
-  <nav id="links" aria-label="Views">
+  <nav id="links" aria-label="Navigation">
     <a href="#outside" data-view="outside">Outside</a>
     <a href="#living" data-view="living">Common Room</a>
     <a href="#bookshelf" data-view="bookshelf">Bookshelf</a>
-    <a href="#desk" data-view="desk">Messy Desk</a>
+    <a href="#desk" data-view="desk">Desk</a>
+    <a href="#about" id="aboutNav">About</a>
   </nav>
   <button id="gearBtn" class="icon-btn" aria-label="Open Settings" title="Settings">⚙ Settings</button>
 </header>
 
-<!-- Side Wing Arrows (Kitchen on Left, Bedroom on Right when inside) -->
+<!-- Unobstructed Side Wing Arrows -->
 <button id="wingLeft" class="wing-btn left" hidden>← Kitchen</button>
 <button id="wingRight" class="wing-btn right" hidden>Bedroom →</button>
 
-<!-- Interactive Hotspots synced to canvas objects (Door, Bookshelf, Messy Desk, Cat) -->
-<div id="hotspots" aria-label="Interactive cottage objects"></div>
+<!-- Interactive Hotspots synced to 2.5D canvas objects -->
+<div id="hotspots" aria-label="Interactive objects"></div>
 
-<!-- Unobstructed Side HUD / Overlay Card -->
+<!-- Outside Hero Card (Hidden once inside so rooms stay 100% clear) -->
 <main id="stage">
-  <!-- Outside Hero -->
   <section class="hud-card center-hero" id="view-outside">
     <h1 id="name" data-type></h1>
     <p id="greeting" data-type></p>
@@ -43,15 +43,26 @@
     </div>
   </section>
 
-  <!-- Collapsible Side Info Panel for Interior Views -->
-  <section class="hud-card side-dock" id="view-interior" hidden>
+  <!-- Compact Close-up Overlay only when zoomed into Bookshelf or Messy Desk -->
+  <section class="hud-card zoom-dock" id="view-zoom" hidden>
     <div class="hud-head">
-      <span id="hudTitle" class="hud-tag">Common Room</span>
-      <button id="toggleHud" class="mini-btn" title="Collapse or expand text">Hide</button>
+      <span id="zoomTitle" class="hud-tag">Zoom</span>
+      <button class="mini-btn" data-go="living">← Step Back</button>
     </div>
-    <div id="hudBody"></div>
+    <div id="zoomBody"></div>
   </section>
 </main>
+
+<!-- Pop-up Modal for About Me, Selected Book Details, or Wall Photo Album -->
+<div id="modalOverlay" class="overlay" aria-hidden="true">
+  <div class="drawer-panel modal-box" id="modalBox">
+    <div class="drawer-head">
+      <h2 id="modalTitle">Details</h2>
+      <button id="closeModal" class="mini-btn" aria-label="Close">✕</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
 
 <!-- Corner Settings Drawer -->
 <aside id="settingsDrawer" class="drawer" aria-hidden="true">
@@ -60,29 +71,22 @@
       <h2>Settings</h2>
       <button id="closeSettings" class="mini-btn" aria-label="Close Settings">✕</button>
     </div>
-
     <div id="cityBox"></div>
-
     <h3>Weather</h3>
     <div id="wx" class="row"></div>
-
     <h3>Time zone</h3>
     <select id="tz"></select>
-
     <h3>Time of day</h3>
     <label class="chk"><input type="checkbox" id="real"> Sync real local time</label>
     <input type="range" id="hr" min="0" max="24" step="0.25">
-
     <h3>Lo-fi Audio</h3>
     <label class="chk"><input type="checkbox" id="snd"> Weather lo-fi music</label>
-
     <h3>Font</h3>
     <select id="font">
       <option value="readable">Easy to read</option>
       <option value="pixel">Pixel</option>
       <option value="serif">Storybook</option>
     </select>
-
     <p style="margin-top:14px">
       <button class="btn" id="replay">Replay Guided Tour</button>
     </p>

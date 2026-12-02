@@ -4,8 +4,8 @@
    HOW TO EDIT SAFELY
    1. Change only the text between quote marks, like "this text".
    2. Leave every comma , bracket [ ] and brace { } exactly where it is.
-   3. To add an item (a school, project or skill): copy one whole { ... },
-      block, paste it right after, then change the text inside.
+   3. To add an item (a school, project, photo or skill): copy one whole
+      { ... }, block, paste it right after, then change the text inside.
    4. Don't put a plain quote mark inside your text. Use ' instead.
    ===================================================================== */
 window.CONTENT = {
@@ -14,7 +14,7 @@ window.CONTENT = {
   greeting: "Hey there. This is Avaneesh.",
   tagline: "Pull up a chair and look around.",
 
-  // ABOUT (shown in the side card inside the Common Room)
+  // ABOUT (opens when clicking 'About' in the top bar)
   about: [
     "ADD: write a short paragraph about yourself here.",
     "ADD: a second short paragraph, or delete this line (keep commas tidy)."
@@ -29,11 +29,17 @@ window.CONTENT = {
   // SKILLS
   skills: ["ADD skill", "ADD skill", "ADD skill"],
 
-  // PROJECTS (Each project becomes an interactive book spine on the Bookshelf!)
+  // PROJECTS (Rendered as clickable books on the 4-tier Bookshelf!)
   projects: [
-    { title: "Project One", description: "ADD: what it is, in a sentence or two.", link: "", tags: ["C", "Hardware"] },
-    { title: "Project Two", description: "ADD: what it is.", link: "https://github.com/", tags: ["Web"] },
-    { title: "Project Three", description: "ADD: another build or experiment.", link: "", tags: ["Robotics"] }
+    { title: "Project 1", description: "ADD: what this project is about, in a sentence or two.", link: "", tags: ["C", "Embedded"] },
+    { title: "Project 2", description: "ADD: another build or experiment.", link: "https://github.com/", tags: ["Web"] },
+    { title: "Project 3", description: "ADD: hardware or robotics project details.", link: "", tags: ["Robotics"] },
+    { title: "Project 4", description: "ADD: add as many projects as you like.", link: "", tags: ["Code"] }
+  ],
+
+  // PHOTO ALBUM (Put image files in a 'photos/' folder in your GitHub repo and list them here)
+  photos: [
+    // Example: { src: "photos/stargazing.jpg", caption: "Night sky session" }
   ],
 
   // LINKS
@@ -41,15 +47,15 @@ window.CONTENT = {
     { label: "GitHub", url: "https://github.com/" }
   ],
 
-  // HOBBIES & NOTES (Shown on the notepad sheet when zooming into the Messy Desk)
+  // HOBBIES & NOTES (Shown on the messy papers when zooming into the Standing Desk)
   extraPages: [
     {
       id: "hobbies",
       title: "Hobbies & Desk Notes",
       text: [
-        "• Tinkering with microcontrollers & little desk robots",
-        "• Late-night coding with lo-fi beats",
-        "• Stargazing, astronomy outreach & sandbox building"
+        "• Tinkering with microcontrollers, wires & mini desk robots",
+        "• Late-night coding sessions with lo-fi beats",
+        "• Stargazing, astronomy outreach & sandbox worlds"
       ]
     }
   ]
