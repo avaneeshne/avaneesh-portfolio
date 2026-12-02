@@ -141,6 +141,12 @@ body.playful {
   border: 1.5px solid var(--trim);
 }
 
+.house-icon {
+  display: block;
+  flex-shrink: 0;
+  shape-rendering: crispEdges;
+}
+
 #links {
   display: flex;
   flex-wrap: wrap;
