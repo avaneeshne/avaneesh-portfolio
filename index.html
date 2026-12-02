@@ -1,104 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avaneesh's Cozy Corner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Avaneesh's Cozy Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div id="fade" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="hotspots" aria-label="Interactive objects"></div>
+  <div id="fade"></div>
 
-<!-- Top Navigation Bar -->
-<header id="topbar">
-  <div id="clock" title="Local time & live weather"></div>
-  <nav id="links" aria-label="Navigation">
-    <a href="#outside" data-view="outside">Outside</a>
-    <a href="#living" data-view="living">Common Room</a>
-    <a href="#bookshelf" data-view="bookshelf">Bookshelf</a>
-    <a href="#desk" data-view="desk">Desk</a>
-    <a href="#about" id="aboutNav">About</a>
-  </nav>
-  <button id="gearBtn" class="icon-btn" aria-label="Open Settings" title="Settings">⚙ Settings</button>
-</header>
-
-<!-- Unobstructed Side Wing Arrows -->
-<button id="wingLeft" class="wing-btn left" hidden>← Kitchen</button>
-<button id="wingRight" class="wing-btn right" hidden>Bedroom →</button>
-
-<!-- Interactive Hotspots synced to 2.5D canvas objects -->
-<div id="hotspots" aria-label="Interactive objects"></div>
-
-<!-- Outside Hero Card (Hidden once inside so rooms stay 100% clear) -->
-<main id="stage">
-  <section class="hud-card center-hero" id="view-outside">
-    <h1 id="name" data-type></h1>
-    <p id="greeting" data-type></p>
-    <p id="tagline" class="soft" data-type></p>
-    <div class="row center">
-      <button class="btn" id="enterBtn">Enter Cottage →</button>
+  <header id="hud">
+    <a class="brand" href="#top" data-go="outside">
+      <span class="dot"></span>
+      <span>Cozy Corner</span>
+    </a>
+    <nav id="links" aria-label="Rooms">
+      <a href="#outside" data-view="outside">Outside</a>
+      <a href="#living" data-view="living">Common Room</a>
+      <a href="#bookshelf" data-view="bookshelf">Bookshelf</a>
+      <a href="#desk" data-view="desk">Desk</a>
+      <a href="#about" id="aboutNav">About</a>
+    </nav>
+    <div id="hudRight">
+      <span id="clock" aria-live="polite"></span>
+      <button id="gearBtn" aria-label="Corner Settings" title="Corner Settings">⚙</button>
     </div>
-  </section>
+  </header>
 
-  <!-- Compact Close-up Overlay only when zoomed into Bookshelf or Messy Desk -->
-  <section class="hud-card zoom-dock" id="view-zoom" hidden>
-    <div class="hud-head">
-      <span id="zoomTitle" class="hud-tag">Zoom</span>
-      <button class="mini-btn" data-go="living">← Step Back</button>
-    </div>
-    <div id="zoomBody"></div>
-  </section>
-</main>
+  <button class="wing" id="wingLeft" hidden></button>
+  <button class="wing" id="wingRight" hidden></button>
 
-<!-- Pop-up Modal for About Me, Selected Book Details, or Wall Photo Album -->
-<div id="modalOverlay" class="overlay" aria-hidden="true">
-  <div class="drawer-panel modal-box" id="modalBox">
-    <div class="drawer-head">
-      <h2 id="modalTitle">Details</h2>
-      <button id="closeModal" class="mini-btn" aria-label="Close">✕</button>
+  <main id="stage">
+    <section class="card" id="view-outside">
+      <h1 id="name"></h1>
+      <p class="greet" id="greeting"></p>
+      <p class="tag" id="tagline"></p>
+      <div class="row" style="margin-top:14px">
+        <button id="enterBtn">Step Inside →</button>
+      </div>
+    </section>
+
+    <section class="card zoom-card" id="view-zoom" hidden>
+      <div class="zoom-head">
+        <h2 id="zoomTitle"></h2>
+        <button class="mini-btn" data-go="living">← Back to Room</button>
+      </div>
+      <div id="zoomBody"></div>
+    </section>
+  </main>
+
+  <div id="modalOverlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="card modal-card">
+      <div class="zoom-head">
+        <h2 id="modalTitle"></h2>
+        <button class="mini-btn" id="closeModal">✕ Close</button>
+      </div>
+      <div id="modalContent"></div>
     </div>
-    <div id="modalContent"></div>
   </div>
-</div>
 
-<!-- Corner Settings Drawer -->
-<aside id="settingsDrawer" class="drawer" aria-hidden="true">
-  <div class="drawer-panel">
+  <aside id="settingsDrawer" aria-label="Corner Settings" aria-hidden="true">
     <div class="drawer-head">
-      <h2>Settings</h2>
-      <button id="closeSettings" class="mini-btn" aria-label="Close Settings">✕</button>
+      <h2>Corner Settings</h2>
+      <button class="mini-btn" id="closeSettings">✕</button>
     </div>
-    <div id="cityBox"></div>
-    <h3>Weather</h3>
-    <div id="wx" class="row"></div>
-    <h3>Time zone</h3>
-    <select id="tz"></select>
-    <h3>Time of day</h3>
-    <label class="chk"><input type="checkbox" id="real"> Sync real local time</label>
-    <input type="range" id="hr" min="0" max="24" step="0.25">
-    <h3>Lo-fi Audio</h3>
-    <label class="chk"><input type="checkbox" id="snd"> Weather lo-fi music</label>
-    <h3>Font</h3>
-    <select id="font">
-      <option value="readable">Easy to read</option>
-      <option value="pixel">Pixel</option>
-      <option value="serif">Storybook</option>
-    </select>
-    <p style="margin-top:14px">
-      <button class="btn" id="replay">Replay Guided Tour</button>
-    </p>
+
+    <div class="box" id="cityBox"></div>
+
+    <div class="box">
+      <label for="tz">Time zone</label>
+      <select id="tz"></select>
+      <div class="row" style="margin-top:8px">
+        <label class="check"><input type="checkbox" id="real"> Real-time clock</label>
+      </div>
+      <label for="hr" style="margin-top:8px">Scrub time of day (0–24h)</label>
+      <input type="range" id="hr" min="0" max="23.75" step="0.25">
+    </div>
+
+    <div class="box">
+      <label>Weather</label>
+      <div class="wx-grid" id="wx"></div>
+    </div>
+
+    <div class="box">
+      <label class="check"><input type="checkbox" id="snd"> Weather lo-fi audio</label>
+      <label for="font" style="margin-top:8px">Text style</label>
+      <select id="font">
+        <option value="readable">Clean &amp; Readable</option>
+        <option value="playful">Playful</option>
+      </select>
+      <div class="row" style="margin-top:10px">
+        <button class="mini-btn" id="replay">Replay Tour</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="guide" class="overlay" aria-live="polite">
+    <div class="card" id="gcard"></div>
   </div>
-</aside>
 
-<!-- First-Visit Guided Tour Overlay -->
-<div id="guide" class="overlay">
-  <div class="drawer-panel" id="gcard"></div>
-</div>
-
-<script src="content.js"></script>
-<script src="script.js"></script>
+  <script src="content.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

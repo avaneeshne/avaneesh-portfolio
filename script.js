@@ -1,4 +1,4 @@
-/* Avaneesh's Cozy Corner: 90-Degree Perspective Room Turns, Full Framing & Exact Camera-Mapped Hitboxes */
+/* Avaneesh's Cozy Corner: Clean Room Panning, Full Framing, Spaced Books & Exact Hitboxes */
 (() => {
   const C = window.CONTENT || {};
   const $ = s => document.querySelector(s);
@@ -20,16 +20,15 @@
   const save = () => { try { localStorage.setItem('cozy', JSON.stringify(S)); } catch (e) {} };
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* ---------- Views & 90-Degree Turn / Zoom State ---------- */
-  // Views: 'outside' | 'living' | 'kitchen' | 'bedroom' | 'bookshelf' | 'desk'
-  // yaw: -1 = turned 90° left (Kitchen), 0 = facing Common Room, +1 = turned 90° right (Bedroom)
+  /* ---------- Views & Camera State ---------- */
   let currentView = 'outside';
   let hoveredObj = null;
   let doorOpenAmt = 0;
   let sessionPhotos = [...(C.photos || [])];
 
-  let cam = { x: 0, y: 0, z: 1, yaw: 0 };
-  let targetCam = { x: 0, y: 0, z: 1, yaw: 0 };
+  const ROOM_X = { living: 0, kitchen: -220, bedroom: 220 };
+  let cam = { x: 0, y: 0, z: 1 };
+  let targetCam = { x: 0, y: 0, z: 1 };
 
   const BOOK_COLORS = ['#c44d3d', '#3e78a3', '#4c9149', '#d19334', '#824fa1', '#3b8c84'];
 
@@ -124,7 +123,7 @@
     showAboutModal();
   };
 
-  /* ---------- HUD & 90-Degree Turn Wing Buttons ---------- */
+  /* ---------- HUD & Wing Buttons ---------- */
   function updateHud(view) {
     const outCard = $('#view-outside');
     const zoomCard = $('#view-zoom');
@@ -143,19 +142,19 @@
 
     if (view === 'living') {
       wLeft.hidden = false;
-      wLeft.textContent = '↺ Turn 90° Kitchen';
+      wLeft.textContent = '← Kitchen';
       wLeft.onclick = () => switchView('kitchen');
       wRight.hidden = false;
-      wRight.textContent = 'Turn 90° Bedroom ↻';
+      wRight.textContent = 'Bedroom →';
       wRight.onclick = () => switchView('bedroom');
     } else if (view === 'kitchen') {
       wLeft.hidden = true;
       wRight.hidden = false;
-      wRight.textContent = 'Turn 90° Back ↻';
+      wRight.textContent = 'Common Room →';
       wRight.onclick = () => switchView('living');
     } else if (view === 'bedroom') {
       wLeft.hidden = false;
-      wLeft.textContent = '↺ Turn 90° Back';
+      wLeft.textContent = '← Common Room';
       wLeft.onclick = () => switchView('living');
       wRight.hidden = true;
     } else {
@@ -166,10 +165,10 @@
     if (view === 'bookshelf') {
       $('#zoomTitle').textContent = 'Bookshelf · Projects';
       $('#zoomBody').innerHTML = `
-        <p class="soft" style="margin:0">Hover and click directly on a spaced project book on the shelf to read its details.</p>
+        <p class="soft" style="margin:0">Hover and click directly on a project book spine on the shelf to read its details.</p>
       `;
     } else if (view === 'desk') {
-      $('#zoomTitle').textContent = 'Messy Standing Desk';
+      $('#zoomTitle').textContent = 'Standing Desk';
       $('#zoomBody').innerHTML = `
         <div class="notepad-sheet">
           <h3>${esc(firstExtra.title)}</h3>
@@ -202,20 +201,18 @@
     });
   }
 
-  /* ---------- 90-Degree Turn & Uncut Zoom Targets ---------- */
+  /* ---------- Camera Targets ---------- */
   function setCameraTargetFor(view) {
     if (view === 'outside' || view === 'living') {
-      targetCam = { x: 0, y: 0, z: 1, yaw: 0 };
+      targetCam = { x: 0, y: 0, z: 1 };
     } else if (view === 'kitchen') {
-      targetCam = { x: -245, y: 0, z: 1, yaw: -1 };
+      targetCam = { x: ROOM_X.kitchen, y: 0, z: 1 };
     } else if (view === 'bedroom') {
-      targetCam = { x: 245, y: 0, z: 1, yaw: 1 };
+      targetCam = { x: ROOM_X.bedroom, y: 0, z: 1 };
     } else if (view === 'bookshelf') {
-      // Framed cleanly so the entire 4-tier bookshelf has generous margin
-      targetCam = { x: -84, y: -12, z: 1.75, yaw: 0 };
+      targetCam = { x: -84, y: -12, z: 1.75 };
     } else if (view === 'desk') {
-      // Framed cleanly so the entire standing desk, lamp, laptop, robot & gaming chair never cut off
-      targetCam = { x: 102, y: -6, z: 1.75, yaw: 0 };
+      targetCam = { x: 100, y: -6, z: 1.75 };
     }
   }
 
@@ -431,7 +428,7 @@
       c.innerHTML = `
         <h2>Welcome to ${esc(C.siteTitle || "Avaneesh's Cozy Corner")}</h2>
         <p>${esc(C.greeting)}</p>
-        <p>Step inside a 2.5D pixel-art cabin with 90-degree room turns, live weather, and daily routines. Ready for a quick tour?</p>
+        <p>Step inside a 2.5D pixel-art cabin with Kitchen, Common Room, and Bedroom views, live weather, and daily routines. Ready for a quick tour?</p>
         <div class="row">
           <button id="nx">Start Tour →</button>
           <button class="mini-btn" id="sk">Explore on my own</button>
@@ -454,8 +451,8 @@
       gOverlay.classList.add('tour-dock');
       switchView('living');
       c.innerHTML = `
-        <h2>2. 90° Room Turns</h2>
-        <p>Use the side buttons to turn 90° toward the <b>Kitchen</b> or <b>Bedroom</b>, with the left window visible right beside the bookshelf.</p>
+        <h2>2. Kitchen & Bedroom</h2>
+        <p>Use <b>← Kitchen</b> and <b>Bedroom →</b> to pan across rooms, with the left window visible right beside the bookshelf.</p>
         <div class="row">
           <button id="nx">Highlight Interactive Objects →</button>
           <button class="mini-btn" id="sk">Finish</button>
@@ -550,7 +547,7 @@
   function pal(h) { const [a, b, t] = seg(KF, h); return [1, 2, 3].map(k => mix(a[k], b[k], t)); }
   function night(h) { const [a, b, t] = seg(NK, h); return a[1] + (b[1] - a[1]) * t; }
 
-  /* ---------- Champion-Island Style 2.5D Pixel Art Canvas ---------- */
+  /* ---------- Cozy 2.5D Pixel Art Canvas ---------- */
   const cv = $('#scene');
   const g = cv.getContext('2d');
   let W = 400, H = 225, GY = 136;
@@ -594,7 +591,6 @@
   const parts = [...Array(120)].map((_, i) => ({ x: rnd(i) * 500, y: rnd(i + 9) * 240, s: 0.6 + rnd(i + 3) }));
 
   /* ---------- Exact World-to-Screen Projection for Hotspots ---------- */
-  // Converts world (wx, wy, ww, wh) through the current camera transform into screen %
   function worldRectToScreenPct(wx, wy, ww, wh) {
     const sx1 = W / 2 + (wx - W / 2 - cam.x) * cam.z;
     const sy1 = H / 2 + (wy - H / 2 - cam.y) * cam.z;
@@ -609,7 +605,6 @@
   }
 
   function getSpacedBookLayout(cx) {
-    // 3 shelves × 3 generously spaced book slots = 9 clean, non-clumsy project slots!
     const shelfYs = [GY - 58, GY - 39, GY - 20];
     const slots = [];
     shelfYs.forEach((sy, row) => {
@@ -637,7 +632,7 @@
     if (currentView === 'living') {
       return [
         { id: 'bookshelf', label: 'Bookshelf · Projects', action: () => switchView('bookshelf'), x: cx - 98, y: GY - 76, w: 38, h: 76 },
-        { id: 'photo_frame', label: 'Photo Album', action: showPhotoAlbumModal, x: cx + 38, y: GY - 54, w: 14, h: 18 },
+        { id: 'photo_frame', label: 'Photo Album', action: showPhotoAlbumModal, x: cx + 36, y: GY - 54, w: 14, h: 18 },
         { id: 'desk', label: 'Standing Desk · Hobbies', action: () => switchView('desk'), x: cx + 82, y: GY - 48, w: 54, h: 52 }
       ];
     }
@@ -708,7 +703,7 @@
   }
   size();
 
-  /* ---------- Daily Routine Engine (Only the Guy pets the Cat!) ---------- */
+  /* ---------- Daily Routine Engine ---------- */
   function getRoutineState(h, isWeekend) {
     if (h >= 23.2 || h < 6.5) {
       const onCouch = Math.floor(h) % 2 === 0;
@@ -746,7 +741,7 @@
     return { guyLoc: 'couch_chill', guyAct: 'phone', catLoc: 'hearth_nap', catAct: 'sleep' };
   }
 
-  /* ---------- Champion-Island Style 2.5D Characters & Cat ---------- */
+  /* ---------- Cozy 2.5D Characters & Cat ---------- */
   function drawGuy(x, y, t, act, dayIdx) {
     const dayShirts = ['#4d82a8', '#c2594a', '#4f8f4a', '#d49a35', '#7c5299', '#3b857e', '#b86442'];
     const shirtCol = dayShirts[dayIdx % dayShirts.length];
@@ -1024,7 +1019,7 @@
     g.fillRect(0, 0, W, H);
   }
 
-  /* ---------- 90-Degree Perspective Room Renderer ---------- */
+  /* ---------- Cozy 2.5D Room Interior ---------- */
   function drawCabinInterior(t, dt, h, n, top, bot, grass, dayIdx, isWeekend) {
     drawSkyAndWeather(t, h, n, top, bot, grass, true);
     drawWeatherParticles(t, dt);
@@ -1034,47 +1029,38 @@
     const cx = Math.round(W / 2);
     const routine = getRoutineState(h, isWeekend);
 
-    // 90-degree perspective foreshortening factor as yaw moves between -1 (Kitchen), 0 (Common), +1 (Bedroom)
-    const turnAbs = Math.min(1, Math.abs(cam.yaw));
-    const xScale = 1 - turnAbs * 0.26;
-    const projectX = wx => cx + (wx - cx) * xScale;
-
     const upperWall = '#dfd1bc';
     const lowerWainscot = '#4d634e';
     const trimWood = '#24140d';
     const floorWood = '#9c633b';
     const floorHi = '#b37649';
 
-    // Window to the left of the bookshelf (visible from Common Room AND as you turn toward Kitchen!)
     const winLeft = { x: cx - 152, y: GY - 76, w: 32, h: 36 };
-    const winRight = { x: cx + 92, y: GY - 78, w: 32, h: 34 };
+    const winRight = { x: cx + 138, y: GY - 78, w: 30, h: 34 };
 
-    const spanL = cx - 420, spanR = cx + 420, spanW = spanR - spanL;
+    const spanL = cx - 360, spanR = cx + 360, spanW = spanR - spanL;
     R(spanL, 0, spanW, GY - 30, upperWall);
 
     [winLeft, winRight].forEach(w => {
-      const px = projectX(w.x);
-      const pw = Math.max(12, w.w * xScale);
       g.save();
       g.beginPath();
-      g.rect(px, w.y, pw, w.h);
+      g.rect(w.x, w.y, w.w, w.h);
       g.clip();
       drawSkyAndWeather(t, h, n, top, bot, grass, true);
       drawWeatherParticles(t, dt);
       g.fillStyle = `rgba(8, 11, 38, ${n * 0.36})`;
-      g.fillRect(px, w.y, pw, w.h);
+      g.fillRect(w.x, w.y, w.w, w.h);
       g.restore();
 
-      R(px - 3, w.y - 3, pw + 6, 3, trimWood);
-      R(px - 3, w.y, 3, w.h, trimWood);
-      R(px + pw, w.y, 3, w.h, trimWood);
-      Box3D(px - 4, w.y + w.h, pw + 8, 3, 2, '#8a5836', '#5e3820', trimWood, false);
-      R(px + Math.floor(pw / 2), w.y, 2, w.h, trimWood);
-      R(px, w.y + Math.floor(w.h / 2), pw, 2, trimWood);
-      drawPlant(px + 8, w.y + w.h, t, w.x, false);
+      R(w.x - 3, w.y - 3, w.w + 6, 3, trimWood);
+      R(w.x - 3, w.y, 3, w.h, trimWood);
+      R(w.x + w.w, w.y, 3, w.h, trimWood);
+      Box3D(w.x - 4, w.y + w.h, w.w + 8, 3, 2, '#8a5836', '#5e3820', trimWood, false);
+      R(w.x + Math.floor(w.w / 2), w.y, 2, w.h, trimWood);
+      R(w.x, w.y + Math.floor(w.h / 2), w.w, 2, trimWood);
+      drawPlant(w.x + 8, w.y + w.h, t, w.x, false);
     });
 
-    // Sage Wainscoting & 2.5D Perspective Floor
     R(spanL, GY - 30, spanW, 30, lowerWainscot);
     R(spanL, GY - 32, spanW, 2, trimWood);
     for (let px = spanL; px < spanR; px += 18) R(px, GY - 29, 1, 29, '#3a4a3b');
@@ -1086,16 +1072,7 @@
       R(spanL, fy + 1, spanW, 1, floorHi);
     }
 
-    // 90-degree corner depth wall edge when turning left or right!
-    if (turnAbs > 0.05) {
-      const cornerX = cam.yaw < 0 ? cx - 115 : cx + 115;
-      const sideDepthW = Math.round(turnAbs * 26);
-      R(cornerX, 10, sideDepthW, GY - 10, cam.yaw < 0 ? '#cbb99e' : '#b8a488');
-      R(cornerX, GY - 30, sideDepthW, 30, '#3c4f3d');
-      R(cornerX, 10, 2, GY - 10, trimWood);
-    }
-
-    // ================= 1. COMMON ROOM (CENTER — Generous margins so nothing is cut off!) =================
+    // ================= 1. COMMON ROOM (CENTER) =================
     const rugX = cx - 46, rugY = GY + 12, rugW = 92, rugH = 36;
     R(rugX - 1, rugY - 1, rugW + 2, rugH + 2, trimWood);
     R(rugX, rugY, rugW, rugH, '#9c3d34');
@@ -1105,7 +1082,6 @@
       R(dx, rugY + 20, 6, 6, '#9c3d34');
     }
 
-    // Brick Fireplace + flanking plants
     const fpX = cx - 16, fpY = GY - 34;
     Box3D(fpX, fpY, 32, 34, 4, '#8a5836', '#7d392d', trimWood, true);
     Box3D(fpX - 2, fpY - 3, 36, 4, 4, '#9e6742', '#5e3820', trimWood, false);
@@ -1114,7 +1090,6 @@
     disc(cx, GY - 6, 6 + flicker * 0.4, '#ff7b29');
     disc(cx, GY - 4, 3, '#ffd452');
 
-    // Wall-Mounted TV above Fireplace
     const tvX = cx - 26, tvY = GY - 72, tvW = 52, tvH = 28;
     Box3D(tvX, tvY, tvW, tvH, 3, '#3b3942', '#222026', trimWood, false);
     const tvOn = routine.guyLoc === 'couch_chill' || routine.guyLoc === 'couch_sleep';
@@ -1124,7 +1099,6 @@
       R(tvX + 8, tvY + 6, 2, 11, 'rgba(255,255,255,0.35)');
     }
 
-    // Spotlighted Photo Frame on the wall
     const pfX = cx + 36, pfY = GY - 54, pfW = 14, pfH = 18;
     R(pfX + 4, pfY - 11, 6, 3, '#d4a348');
     g.globalAlpha = hoveredObj === 'photo_frame' ? 0.45 : 0.18;
@@ -1134,7 +1108,7 @@
     R(pfX + 2, pfY + 2, pfW - 4, pfH - 4, '#87bce0');
     R(pfX + 5, pfY + 7, 4, 6, '#24140d');
 
-    // 4-Tier Bookshelf with CLEANLY SPACED Project Books (No squishing!)
+    // 4-Tier Bookshelf with Cleanly Spaced Project Books
     const bsX = cx - 98, bsY = GY - 76, bsW = 38, bsH = 76;
     const bsHover = hoveredObj === 'bookshelf' || currentView === 'bookshelf';
     if (bsHover) {
@@ -1149,7 +1123,6 @@
     const slots = getSpacedBookLayout(cx);
     [GY - 58, GY - 39, GY - 20].forEach(sy => R(bsX + 2, sy, bsW - 4, 2, '#6e4226'));
 
-    // Render spaced clickable project books
     slots.forEach((sl, idx) => {
       const p = projs[idx];
       if (!p) return;
@@ -1160,7 +1133,6 @@
       R(sl.x + 2, sl.y + 3, 4, 1, '#fbf1de');
     });
 
-    // Bottom shelf: 2 potted plants + little trinket
     const botSy = GY - 2;
     R(bsX + 6, botSy - 4, 4, 4, '#b5654a');
     disc(bsX + 8, botSy - 6, 2, '#4fa34e');
@@ -1168,8 +1140,8 @@
     R(bsX + 27, botSy - 4, 4, 4, '#b5654a');
     disc(bsX + 29, botSy - 6, 2, '#4fa34e');
 
-    // Standing Desk + Laptop + Electronics + Robot + 3D Gaming Chair (Full unclipped bounds!)
-    const dkX = cx + 82, dkY = GY - 34, dkW = 54, dkH = 34;
+    // Standing Desk + Laptop + Electronics + Robot + Gaming Chair
+    const dkX = cx + 82, dkY = GY - 34, dkW = 50, dkH = 34;
     const dkHover = hoveredObj === 'desk' || currentView === 'desk';
     if (dkHover) {
       g.globalAlpha = 0.32;
@@ -1180,30 +1152,25 @@
     R(dkX + dkW - 6, dkY, 3, dkH, trimWood);
     R(dkX + dkW - 18, dkY + 2, 9, 4, '#2b2b30');
     Box3D(dkX, dkY - 2, dkW, 4, 10, '#9e6742', '#6e4226', trimWood, false);
-    // Table lamp
     R(dkX + 4, dkY - 16, 2, 8, '#3b3b42');
     R(dkX + 4, dkY - 17, 6, 2, '#3b3b42');
     R(dkX + 8, dkY - 15, 4, 2, '#ffd166');
-    // Messy papers with hobby notes
     R(dkX + 5, dkY - 8, 8, 5, '#fbf1de');
     R(dkX + 8, dkY - 6, 8, 5, '#ede0c8');
-    // To-scale Open Laptop with code
-    Box3D(dkX + 20, dkY - 6, 12, 2, 3, '#b8c2cc', '#6d7782', trimWood, false);
-    R(dkX + 20, dkY - 15, 12, 9, trimWood);
-    R(dkX + 21, dkY - 14, 10, 7, '#1d2b3a');
-    R(dkX + 22, dkY - 12, 6, 1, '#6bcb77');
-    R(dkX + 22, dkY - 10, 8, 1, '#ffd166');
-    // Breadboard electronics & robot
-    R(dkX + 34, dkY - 7, 6, 4, '#e8e4d8');
-    Box3D(dkX + 43, dkY - 10, 7, 6, 2, '#9cb0c4', '#75889c', trimWood, false);
-    Box3D(dkX + 44, dkY - 15, 5, 4, 2, '#b8cce0', '#8fa3b8', trimWood, false);
-    R(dkX + 46, dkY - 18, 1, 3, '#ffd166');
+    Box3D(dkX + 19, dkY - 6, 12, 2, 3, '#b8c2cc', '#6d7782', trimWood, false);
+    R(dkX + 19, dkY - 15, 12, 9, trimWood);
+    R(dkX + 20, dkY - 14, 10, 7, '#1d2b3a');
+    R(dkX + 21, dkY - 12, 6, 1, '#6bcb77');
+    R(dkX + 21, dkY - 10, 8, 1, '#ffd166');
+    R(dkX + 33, dkY - 7, 5, 4, '#e8e4d8');
+    Box3D(dkX + 40, dkY - 10, 7, 6, 2, '#9cb0c4', '#75889c', trimWood, false);
+    Box3D(dkX + 41, dkY - 15, 5, 4, 2, '#b8cce0', '#8fa3b8', trimWood, false);
+    R(dkX + 43, dkY - 18, 1, 3, '#ffd166');
     const eyeCol = Math.sin(t / 280) > 0 ? '#6bcb77' : '#ffd166';
-    R(dkX + 45, dkY - 14, 1, 1, eyeCol);
-    R(dkX + 47, dkY - 14, 1, 1, eyeCol);
+    R(dkX + 42, dkY - 14, 1, 1, eyeCol);
+    R(dkX + 44, dkY - 14, 1, 1, eyeCol);
 
-    // 3D Gaming Chair
-    const chX = dkX + 20, chY = GY + 4;
+    const chX = dkX + 18, chY = GY + 4;
     R(chX + 5, chY + 2, 2, 5, '#2b2b30');
     R(chX + 2, chY + 6, 8, 2, '#2b2b30');
     Box3D(chX, chY - 12, 12, 13, 3, '#c24a3e', '#8f3329', trimWood, true);
@@ -1227,8 +1194,8 @@
       drawCat(couchX + 20, couchY - 3, t, 'sleep', false);
     }
 
-    // ================= 2. KITCHEN WING (cx - 245) =================
-    const kx = cx - 245;
+    // ================= 2. KITCHEN WING (cx - 220) =================
+    const kx = cx + ROOM_X.kitchen;
     Box3D(kx + 36, GY - 58, 30, 58, 5, '#edf2f7', '#cfd8e3', trimWood, true);
     R(kx + 50, GY - 58, 2, 58, trimWood);
     R(kx + 36, GY - 38, 30, 2, trimWood);
@@ -1273,8 +1240,8 @@
     R(kx + 24, GY + 4, 7, 3, '#c2594a');
     R(kx + 33, GY + 4, 7, 3, '#4d82a8');
 
-    // ================= 3. BEDROOM WING (cx + 245) =================
-    const bx = cx + 245;
+    // ================= 3. BEDROOM WING (cx + 220) =================
+    const bx = cx + ROOM_X.bedroom;
     const bRugX = bx - 54, bRugY = GY + 4, bRugW = 108, bRugH = 44;
     R(bRugX - 1, bRugY - 1, bRugW + 2, bRugH + 2, trimWood);
     R(bRugX, bRugY, bRugW, bRugH, '#486b56');
@@ -1302,7 +1269,7 @@
     if (routine.guyLoc === 'kitchen_cook') {
       drawGuy(kx - 44, GY - 10, t, 'cook', dayIdx);
     } else if (routine.guyLoc === 'desk_work') {
-      drawGuy(dkX + 26, GY + 8, t, 'code', dayIdx);
+      drawGuy(dkX + 24, GY + 8, t, 'code', dayIdx);
     } else if (routine.guyLoc === 'bed_sleep') {
       drawGuy(bx - 4, GY - 2, t, 'sleep', dayIdx);
     }
@@ -1375,9 +1342,7 @@
     cam.x += (targetCam.x - cam.x) * 0.095;
     cam.y += (targetCam.y - cam.y) * 0.095;
     cam.z += (targetCam.z - cam.z) * 0.095;
-    cam.yaw += (targetCam.yaw - cam.yaw) * 0.095;
 
-    // Keep interactive hitboxes aligned with the exact live camera transform
     syncHotspotPositions();
 
     const h = H0;

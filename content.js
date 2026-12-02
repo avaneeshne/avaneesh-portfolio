@@ -1,62 +1,59 @@
-/* =====================================================================
-   CONTENT FILE: the only file you need to edit.
-
-   HOW TO EDIT SAFELY
-   1. Change only the text between quote marks, like "this text".
-   2. Leave every comma , bracket [ ] and brace { } exactly where it is.
-   3. To add an item (a school, project, photo or skill): copy one whole
-      { ... }, block, paste it right after, then change the text inside.
-   4. Don't put a plain quote mark inside your text. Use ' instead.
-   ===================================================================== */
 window.CONTENT = {
   siteTitle: "Avaneesh's Cozy Corner",
-  name: "N. Avaneesh",
-  greeting: "Hey there. This is Avaneesh.",
-  tagline: "Pull up a chair and look around.",
-
-  // ABOUT (opens when clicking 'About' in the top bar)
+  name: "Avaneesh",
+  greeting: "Hey there — welcome to my corner!",
+  tagline: "Pixel-art cottage, projects on the shelf, and cozy daily routines.",
   about: [
-    "ADD: write a short paragraph about yourself here.",
-    "ADD: a second short paragraph, or delete this line (keep commas tidy)."
+    "I enjoy building interactive web pages, tinkering with microcontrollers, and exploring astronomy outreach.",
+    "This little corner lets you step inside, pan across rooms, and check out what I've been working on."
   ],
-
-  // EDUCATION
+  skills: ["HTML / CSS / JS", "C Programming", "Microcontrollers", "Astronomy Outreach", "UI Tinkering"],
   education: [
-    { school: "ADD: School or university", degree: "ADD: Degree or course", years: "20XX - 20XX", note: "ADD: anything you want to mention" },
-    { school: "ADD: Earlier school", degree: "ADD: Course", years: "20XX - 20XX", note: "" }
+    {
+      school: "Engineering Coursework",
+      degree: "B.Tech / Undergraduate Engineering",
+      years: "2026 – Present",
+      note: "Working on C programming, algorithms, and embedded systems."
+    }
   ],
-
-  // SKILLS
-  skills: ["ADD skill", "ADD skill", "ADD skill"],
-
-  // PROJECTS (Rendered as clickable books on the 4-tier Bookshelf!)
-  projects: [
-    { title: "Project 1", description: "ADD: what this project is about, in a sentence or two.", link: "", tags: ["C", "Embedded"] },
-    { title: "Project 2", description: "ADD: another build or experiment.", link: "https://github.com/", tags: ["Web"] },
-    { title: "Project 3", description: "ADD: hardware or robotics project details.", link: "", tags: ["Robotics"] },
-    { title: "Project 4", description: "ADD: add as many projects as you like.", link: "", tags: ["Code"] }
-  ],
-
-  // PHOTO ALBUM (Put image files in a 'photos/' folder in your GitHub repo and list them here)
-  photos: [
-    // Example: { src: "photos/stargazing.jpg", caption: "Night sky session" }
-  ],
-
-  // LINKS
   links: [
-    { label: "GitHub", url: "https://github.com/" }
+    { label: "GitHub Portfolio", url: "https://avaneeshne.github.io/avaneesh-portfolio/" }
   ],
-
-  // HOBBIES & NOTES (Shown on the messy papers when zooming into the Standing Desk)
+  projects: [
+    {
+      title: "Cozy Corner Web",
+      description: "An interactive 2.5D pixel-art portfolio room with live weather sync, time-of-day lighting, and lo-fi audio.",
+      tags: ["HTML5 Canvas", "JavaScript", "Audio"],
+      link: "https://avaneeshne.github.io/avaneesh-portfolio/"
+    },
+    {
+      title: "C Algorithms & File Lab",
+      description: "Practice modules covering prime checks, base conversions, second-largest digit logic, and file handling in C.",
+      tags: ["C", "Algorithms"],
+      link: ""
+    },
+    {
+      title: "Microcontroller Sim",
+      description: "Firmware experiments and circuit simulations across embedded frameworks.",
+      tags: ["Embedded", "Wokwi"],
+      link: ""
+    },
+    {
+      title: "Space Club Outreach",
+      description: "Hands-on astronomy activities and stargazing sessions planned for school students.",
+      tags: ["Astronomy", "Outreach"],
+      link: ""
+    }
+  ],
   extraPages: [
     {
-      id: "hobbies",
       title: "Hobbies & Desk Notes",
       text: [
-        "• Tinkering with microcontrollers, wires & mini desk robots",
-        "• Late-night coding sessions with lo-fi beats",
-        "• Stargazing, astronomy outreach & sandbox worlds"
+        "• Tinkering with breadboards, sensors, and small microcontroller builds.",
+        "• Relaxing to lo-fi beats while coding or reading.",
+        "• Local world backups and exploring creative add-ons."
       ]
     }
-  ]
+  ],
+  photos: []
 };
